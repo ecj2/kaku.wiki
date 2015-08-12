@@ -79,74 +79,204 @@ To take control of core system routines without hacking the core itself, you can
 
 The basic API consists of two methods: `addAction()` and `doAction()`. Arguments for `addAction()` are the name of the action you wish to seize, the name of the object which will perform the action, and finally the name of the object's method that will actually do all of the heavy lifting. `doAction()` takes the name of the action, and contains the return value of `doAction()`.
 
-Below is an example of using the hooks API to append a smile to the bottom of each page's body:
+Below is an example of using the hooks API to convert new lines within post bodies to HTML <br> tags:
 
 ```php
 <?php
 
-class AppendSmile {
+class ConvertNewLines extends Utility {
 
   private $DatabaseHandle;
 
   public function __construct() {
 
-    //
+    // Always a good idea to have a constructor, even an empty one.
   }
 
   public function manageHooks() {
 
     global $Hook;
 
-    if (isset($_GET["page_url"])) {
+    $callback_content = null;
 
-      $Hook->addAction(
+    if ($Hook->hasAction("post_body")) {
 
-        "page_body",
+      // Get the contents of the post_body from the previous
+      // extension.
+      $callback_content = $Hook->getCallback("post_body");
 
-        $this,
-
-        "appendSmile"
-      );
+      // Remove the previous action on the post_body hook so this
+      // extension can overwrite it.
+      $Hook->removeAction("post_body");
     }
+
+    $Hook->addAction(
+
+      "post_body",
+
+      $this,
+
+      "convertNewLines",
+
+      $callback_content
+    );
   }
 
-  public function appendSmile() {
+  public function convertNewLines($callback_content = null) {
 
-    // Select the page body.
-    $statement = "
+    $search[] = "^\n^";
 
-      SELECT body
-      FROM " . DB_PREF . "pages
-      WHERE url = ?
-    ";
+    $replace[] = "<br>";
 
-    $query = $this->DatabaseHandle->prepare($statement);
+    if (isset($_GET["post_url"])) {
 
-    // Prevent SQL injections.
-    $query->bindParam(1, $_GET["page_url"]);
+      if ($callback_content == null) {
 
-    $query->execute();
+        // Get the post body and convert new lines to HTML line breaks.
+        return preg_replace($search, $replace, $this->getPostBody());
+      }
+      else {
 
-    if (!$query || $query->rowCount() == 0) {
-
-      // Query failed or returned zero rows.
-      echo "FAIL";
+        // Convert new lines to HTML line breaks within the callback content.
+        return preg_replace($search, $replace, $callback_content);
+      }
     }
+    else {
 
-    // Fetch the result as an object.
-    $result = $query->fetch(PDO::FETCH_OBJ);
+      // Replace new lines on latest posts and posts by page ranges.
 
-    $body = $result->body;
+      $bodies = null;
 
-    // Append smile to page body.
-    $body .= " :)";
+      if ($callback_content == null) {
 
-    return $body;
+        foreach ($this->getPostBody() as $body) {
+
+          // Get the post bodies and convert new lines to HTML line breaks.
+          $bodies[] = preg_replace($search, $replace, $body);
+        }
+      }
+      else {
+
+        foreach ($callback_content as $body) {
+
+          // Convert new lines to HTML line breaks within the callback content.
+          $bodies[] = preg_replace($search, $replace, $body);
+        }
+      }
+
+      return $bodies;
+    }
   }
 
   public function setDatabaseHandle($handle) {
 
     $this->DatabaseHandle = $handle;
+  }
+
+  private function getPostBody() {
+
+    if (isset($_GET["post_url"])) {
+
+      // Select post body.
+      $statement = "
+
+        SELECT body
+        FROM " . DB_PREF . "posts
+        WHERE url = ?
+      ";
+
+      $query = $this->DatabaseHandle->prepare($statement);
+
+      // Prevent SQL injections.
+      $query->bindParam(1, $_GET["post_url"]);
+
+      $query->execute();
+
+      if (!$query || $query->rowCount() == 0) {
+
+        // Query failed or post body does not exist.
+        Utiltiy::displayError("failed to select post body");
+      }
+
+      // Fetch result as an object.
+      $result = $query->fetch(PDO::FETCH_OBJ);
+
+      // Get post body.
+      return $result->body;
+    }
+    else {
+
+      // Select posts per page.
+      $statement = "
+
+        SELECT body
+        FROM " . DB_PREF . "tags
+        WHERE title = 'posts_per_page'
+      ";
+
+      $query = $this->DatabaseHandle->query($statement);
+
+      if (!$query || $query->rowCount() == 0) {
+
+        // Query failed or post body does not exist.
+        Utiltiy::displayError("failed to select posts per page");
+      }
+
+      // Fetch result as an object.
+      $result = $query->fetch(PDO::FETCH_OBJ);
+
+      // Get posts per page.
+      $posts_per_page = $result->body;
+
+      if (isset($_GET["page_number"])) {
+
+        // Viewing posts by a page range.
+
+        $offset = $posts_per_pages * ($_GET["page_number"] - 1);
+
+        // Select post body.
+        $statement = "
+
+          SELECT body
+          FROM " . DB_PREF . "posts
+          ORDER BY id DESC
+          LIMIT {$posts_per_page}
+          OFFSET {$offset}
+        ";
+      }
+      else {
+
+        // Viewing latest posts on the index.
+
+        // Select post body.
+        $statement = "
+
+          SELECT body
+          FROM " . DB_PREF . "posts
+          ORDER BY id DESC
+          LIMIT {$posts_per_page}
+        ";
+      }
+
+      $query = $this->DatabaseHandle->query($statement);
+
+      if (!$query || $query->rowCount() == 0) {
+
+        // Query failed or post body does not exist.
+        Utiltiy::displayError("failed to select post body");
+      }
+
+      $bodies = null;
+
+      // Fetch result as an object.
+      while ($result = $query->fetch(PDO::FETCH_OBJ)) {
+
+        // Get post body.
+        $bodies[] = $result->body;
+      }
+
+      return $bodies;
+    }
   }
 }
 
