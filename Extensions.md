@@ -107,8 +107,6 @@ class HookExample extends Utility {
 
     if ($callback_content == null) {
 
-      echo "No callback.<br>";
-
       // Get the post title, since no prior extension has used it before.
       $title = $this->getPostTitle();
 
@@ -116,8 +114,6 @@ class HookExample extends Utility {
       return $title . " :)";
     }
     else {
-
-      echo "Callback!!<br>";
 
       // Add a smile to the end of the post title.
       // The post title contents comes from a prior extension.
