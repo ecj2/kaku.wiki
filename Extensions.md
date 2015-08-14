@@ -58,97 +58,63 @@ Kaku offers a simple hooking API to allow for core functionalities to be manipul
 ```php
 <?php
 
-class HookExample extends Utility {
-
-  private $DatabaseHandle;
+// The name of the extension does not matter. This extension could be
+// named "EatPoop" and Kaku wouldn't mind.
+class AppendSmiley {
 
   public function __construct() {
 
-    // Always a good idea to have a constructor, even an empty one.
+    // Even if it doesn't do anything, it's always a good idea to have
+    // a constructor for your extensions.
   }
 
   public function manageHooks() {
 
-    // Get the Hook class.
+    // This let's us access the Hook class.
     global $Hook;
+
+    // Use a filter to pass the contents of a hook (post_body) to a
+    // method (appendSmiley), manipulate said contents, and then
+    // finally to return the newly manipulated contents back to the
+    // hook for when $Hook->doAction() is called within Kaku.
+    $Hook->addFilter(
+
+      "post_body",
+
+      $this,
+
+      "appendSmiley"
+    );
+  }
+
+  public function appendSmiley($callback) {
+
+    // The callback variable contains the contents of the specified
+    // action (in this case, "post_body").
 
     if (isset($_GET["post_url"])) {
 
-      // Only manipulate post titles if viewing a single post.
-
-      $callback_content = null;
-
-      if ($Hook->hasAction("post_title")) {
-
-        // Get the callback of the action from the previous extension
-        // (if applicable).
-        $callback_content = $Hook->getCallback("post_title");
-      }
-
-      $Hook->addAction(
-
-        "post_title",
-
-        $this,
-
-        "manipulatePostTitle",
-
-        $callback_content
-      );
-    }
-  }
-
-  public function setDatabaseHandle($handle) {
-
-    $this->DatabaseHandle = $handle;
-  }
-
-  public function manipulatePostTitle($callback_content = null) {
-
-    if ($callback_content == null) {
-
-      // Get the post title, since no prior extension has used it before.
-      $title = $this->getPostTitle();
-
-      // Add a smile to the end of the post title.
-      return $title . " :)";
+      // Append a Unicode smiley emote to the end of post bodies on
+      // individual post pages.
+      return $callback . " &#128515;";
     }
     else {
 
-      // Add a smile to the end of the post title.
-      // The post title contents comes from a prior extension.
-      return $callback_content . " :)";
+      // To manipulate data on the index (latest posts), the
+      // extension needs to return an array value.
+
+      $post_bodies = array();
+
+      foreach ($callback as $body) {
+
+        // Cycle through each post body and append a Unicode smiley to
+        // the end of each.
+
+        $post_bodies[] = $body . " &#128515;";
+      }
+
+      return $post_bodies;
     }
-  }
-
-  private function getPostTitle() {
-
-    // Select the post title;
-    $statement = "
-
-      SELECT title
-      FROM " . DB_PREF . "posts
-      WHERE url = ?
-    ";
-
-    $query = $this->DatabaseHandle->prepare($statement);
-
-    // Prevent SQL injections.
-    $query->bindParam(1, $_GET["post_url"]);
-
-    $query->execute();
-
-    if (!$query || $query->rowCount() == 0) {
-
-      // Query failed or post title does not exist.
-      Utility::displayError("failed to select post title");
-    }
-
-    // Fetch the result as an object.
-    $result = $query->fetch(PDO::FETCH_OBJ);
-
-    // Get the post title.
-    return $result->title;
   }
 }
 
