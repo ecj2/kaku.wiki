@@ -95,7 +95,7 @@ class FilterExample {
     
     public function scrambleBlogTitle($callback) {
       
-      return strshuffle($callback);
+      return str_shuffle($callback);
     }
   }
 }
