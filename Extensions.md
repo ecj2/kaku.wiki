@@ -121,4 +121,4 @@ class AppendSmiley {
 ?>
 ```
 
-The above appends a text smile face to the end of post titles when viewing a single post.
+The above appends a text smile face to the end of post titles when viewing a single post. For more on using hooks, please read the [Hooks](https://github.com/ecj2/kaku/wiki/Hooks) wiki page.
