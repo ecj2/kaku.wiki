@@ -58,6 +58,9 @@ Kaku offers a simple hooking API to allow for core functionalities to be manipul
 ```php
 <?php
 
+// This will appear as the name of the extension in the admin panel.
+$name = "Post Smiley";
+
 // The name of the extension does not matter. This extension could be
 // named "EatPoop" and Kaku wouldn't mind.
 class AppendSmiley {
