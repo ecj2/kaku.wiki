@@ -58,6 +58,10 @@ Kaku offers a simple hooking API to allow for core functionalities to be manipul
 ```php
 <?php
 
+// Prevent direct access to this file. It's always a good idea
+// to prevent these sort of files from being viewed directly.
+if (!defined("KAKU_EXTENSION")) exit();
+
 // This will appear as the name of the extension in the admin panel.
 $name = "Post Smiley";
 
