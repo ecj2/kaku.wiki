@@ -3,7 +3,7 @@
 This wiki contains explanations for lesser known functionalities of the system, as well as development information.
 
 ## To Do
-The following items need to be addressed (some of which may have already been remedied in the [next branch](https://github.com/ecj2/kaku/tree/next)):
+The following items need to be addressed (some of which may have already been remedied in the [unestable branch](https://github.com/ecj2/kaku/tree/unstable)):
 
 * Redesign the admin panel to be more visually appealing
 * Give the default front-end theme its own unique name
@@ -19,3 +19,4 @@ The following items need to be addressed (some of which may have already been re
 * Improve GitHub wiki documentation
 * Be able to manage media/uploads from admin panel
 * Be able to edit files from admin panel
+* Extension class for developing extensions
