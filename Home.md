@@ -17,3 +17,5 @@ The following items need to be addressed (some of which may have already been re
 * Allow themes to be written in PHP
 * Improve internal documentation
 * Improve GitHub wiki documentation
+* Be able to manage media/uploads from admin panel
+* Be able to edit files from admin panel
