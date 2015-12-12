@@ -20,3 +20,4 @@ The following items need to be addressed (some of which may have already been re
 * Be able to manage media/uploads from admin panel
 * Be able to edit files from admin panel
 * Extension class for developing extensions
+* Use dirname() for relative paths
