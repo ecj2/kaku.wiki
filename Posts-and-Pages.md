@@ -1,4 +1,4 @@
-# Posts
+# Posts and Pages
 Posts and pages are created and managed within the admin panel.
 
 ## Writing
