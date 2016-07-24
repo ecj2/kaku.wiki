@@ -4,13 +4,7 @@ Tags are special bits of data that, when placed on a page, are dynamically repla
 
 ## Syntax
 
-The syntax of a tag is `{%tag_title%}`, where `tag_title` is the literal title of the given tag residing within the database. Tags can be placed in theme files, post titles, post bodies, page titles, page bodies, and even within the bodies of other tags.
-
-## Evaluating Sources
-
-Tags can be set to be evaluated as if raw PHP code by checking the "Evaluate as PHP Code" check box within the admin panel. Tags that are checked to be evaluated are passed through PHP's `eval()` function, and must include a return statement, or else error messages will appear.
-
-Evaluating a tag can be especially useful for including small snippets of PHP code on the fly. However, for larger, more complex code, it is suggested that [extensions](https://github.com/ecj2/kaku/wiki/Extensions) be used instead.
+The syntax of a tag is `{%tag_title%}`, where `tag_title` is the literal title of the given tag residing within the database. Tags can be placed in template files, post titles, post bodies, page titles, page bodies, and even within the bodies of other tags. Think of it as a simple string variable system specific to Kaku.
 
 ## Example Usage
 
