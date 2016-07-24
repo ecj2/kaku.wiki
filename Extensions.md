@@ -59,7 +59,8 @@ class Untitled extends Extension {
     // Interface with PDO directly using the getHandle() method.
     $Handle = $GLOBALS["Database"]->getHandle();
 
-    // Through $Handle, you can access all of PDO's methods, like query() and prepare().
+    // Through $Handle, you can access all of PDO's methods,
+    // like query() and prepare().
     $Query = $Handle->query("SELECT something FROM some_table");
   }
 }
@@ -83,15 +84,15 @@ class Untitled extends Extension {
 
       $this, // The object that will handle the manipulation (this one).
 
-      "scrambleBlogTitle" // The name of the method that will handle manipulation.
+      "scrambleBlogTitle" // The method that will handle manipulation.
     );
   }
 
-  // This method will handle manipulating the "blog_title" tag.
-  // This is known as the filter method, as it will handle applying the filter to.
-  // the "blog_title" tag. Filter methods must always be public.
-  // A "callback" is passed to the filter method; this "callback" contains
-  // the contents already stored in "blog_title".
+  // This method will handle manipulating the "blog_title" tag. This is known
+  // as the filter method, as it will handle applying the filter to the
+  // "blog_title" tag. Filter methods must always be public. A "callback" is
+  // passed to the filter method; this "callback" contains the contents
+  // already stored in "blog_title".
   public function scrambleBlogTitle($callback) {
 
     // Return the contents of "blog_title", but scrambled.
@@ -107,7 +108,6 @@ The above code scrambles the blog title by shuffling its contents. Assuming that
 Now let's put all that we've learned together by making the "append smiley" extension described in the file structure portion of this page.
 
 ```php
-
 <?php
 
 if (!defined("KAKU_ACCESS")) {
@@ -139,16 +139,17 @@ class AppendSmiley extends Extension {
 
       // Viewing a single post (not on the index or by range).
 
-      // Return the contents of callback (the post body) and add a smiley face to the end.
+      // Return the contents of callback (the post body) and add a smiley face
+      // to the end.
       return $callback . " :)";
     }
     else {
 
       // Viewing either the index of posts by range.
 
-      // Create a bodies array. Since we're viewing multiple posts, we'll have to
-      // work with arrays, as $callback is now assumed to be an array. The $bodies
-      // array will store the manipulated values in $callback.
+      // Create a bodies array. Since we're viewing multiple posts, we'll have
+      // to work with arrays, as $callback is now assumed to be an array. The
+      // $bodies array will store the manipulated values in $callback.
       $bodies = [];
 
       foreach ($callback as $body) {
@@ -159,8 +160,8 @@ class AppendSmiley extends Extension {
         $bodies[] = $body . " :)";
       }
 
-      // Return the bodies array. Since $callback is an array when dealing with
-      // multiple bodies, we must return an array.
+      // Return the bodies array. Since $callback is an array when dealing
+      // with multiple bodies, we must return an array.
       return $bodies;
     }
   }
