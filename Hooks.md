@@ -7,11 +7,9 @@ At various points during execution, actions are called internally to allow exten
 Actions can be added and removed by calling `addAction()` and `removeAction()` respectively. See examples below.
 
 ```php
-global $Hook;
-
 // Add an action named "action_name", and set its contents
 // to the return value of $ObjectName->methodName().
-$Hook->addAction(
+$GLOBLALS["Hook"]->addAction(
 
   "action_name",
   
@@ -22,10 +20,8 @@ $Hook->addAction(
 ```
 
 ```php
-global $Hook;
-
 // Remove the action named "action_name".
-$Hook->removeAction("action_name");
+$GLOBLALS["Hook"]->removeAction("action_name");
 ```
 
 Do note that the hook class is global, and can be used within any scope by either writing `global $Hook` or by prefixing methods with `$GLOBALS["Hook"]`.
@@ -33,10 +29,8 @@ Do note that the hook class is global, and can be used within any scope by eithe
 One can use `doAction()` to get the return value of a given action.
 
 ```php
-global $Hook;
-
 // Get a post's body.
-$post_body = $Hook->doAction("post_body");
+$post_body = $GLOBLALS["Hook"]->doAction("post_body");
   
 // Display post body on page.
 echo $post_body;
