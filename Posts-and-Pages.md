@@ -9,5 +9,5 @@ If you want to cut off a long post at the index and drop a "read more" link to t
 
 This is handled by the "Truncate Posts" extension. Check out its extension page in the admin panel for changing the "read more" text.
 
-## To Do
-Write about post- and page-specific tags.
+## Unique Tags
+Please refer to the [reserved tags](https://github.com/ecj2/kaku/wiki/Tags#reserved-tags) section of the tags page for information on post- and page-specific tags.
